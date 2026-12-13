@@ -62,10 +62,30 @@ function ShopInner() {
 
     return (
         <main>
+            <style>{`
+                .shop-head { padding: var(--spacing-6) var(--spacing-4); }
+                .shop-filter { padding: var(--spacing-4); gap: var(--spacing-3); }
+                .shop-filter-row { flex-wrap: wrap; gap: var(--spacing-3); }
+                .shop-grid-wrap { padding: var(--spacing-6) var(--spacing-4) var(--spacing-10); }
+                .shop-grid {
+                    max-width: 1400px;
+                    margin-inline: auto;
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                    gap: var(--spacing-4);
+                }
+                @media (min-width: 720px) {
+                    .shop-head { padding: var(--spacing-10) var(--spacing-6); }
+                    .shop-filter { padding: var(--spacing-6); }
+                    .shop-grid-wrap { padding: var(--spacing-10) var(--spacing-6); }
+                    .shop-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-5); }
+                }
+            `}</style>
             {/* EDITORIAL HEADER */}
-            <Section variant="transparent" padding={10}>
+            <Section variant="transparent" padding={0}>
                 <VStack
-                    gap={6}
+                    gap={5}
+                    className="shop-head"
                     style={{ maxWidth: 1400, marginInline: "auto" }}
                 >
                     <Text
@@ -96,12 +116,11 @@ function ShopInner() {
             <Section variant="transparent" padding={0}>
                 <VStack
                     gap={4}
-                    padding={6}
+                    className="shop-filter"
                     style={{
                         maxWidth: 1400,
                         marginInline: "auto",
-                        borderBlock:
-                            "1px solid var(--color-border)",
+                        borderBlock: "1px solid var(--color-border)",
                     }}
                 >
                     <HStack gap={2} wrap="wrap" vAlign="center">
@@ -217,17 +236,9 @@ function ShopInner() {
             </Section>
 
             {/* GRID */}
-            <Section variant="transparent" padding={10}>
-                <div
-                    style={{
-                        maxWidth: 1400,
-                        marginInline: "auto",
-                        display: "grid",
-                        gridTemplateColumns:
-                            "repeat(auto-fit, minmax(260px, 1fr))",
-                        gap: "var(--spacing-5)",
-                    }}
-                >
+            <Section variant="transparent" padding={0}>
+                <div className="shop-grid-wrap">
+                <div className="shop-grid">
                     {(loading ? Array.from({ length: 12 }) : filtered).map(
                         (p, i) => {
                             const product = p as RealProduct | undefined;
@@ -324,6 +335,7 @@ function ShopInner() {
                         />
                     </VStack>
                 )}
+                </div>
             </Section>
         </main>
     );

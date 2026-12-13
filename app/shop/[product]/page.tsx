@@ -81,11 +81,47 @@ export default function Page({
 
     return (
         <main>
+            <style>{`
+                .pdp-breadcrumb { padding: var(--spacing-4); flex-wrap: wrap; }
+                .pdp-grid {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: var(--spacing-5);
+                    max-width: 1400px;
+                    margin-inline: auto;
+                    padding-inline: var(--spacing-4);
+                    padding-bottom: var(--spacing-8);
+                    align-items: start;
+                }
+                .pdp-image { aspect-ratio: 1 / 1 !important; }
+                .pdp-related { padding: var(--spacing-8) var(--spacing-4); }
+                .pdp-related-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                    gap: var(--spacing-4);
+                }
+                @media (min-width: 720px) {
+                    .pdp-breadcrumb { padding: var(--spacing-6); }
+                    .pdp-grid {
+                        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+                        gap: var(--spacing-8);
+                        padding-inline: var(--spacing-6);
+                        padding-bottom: var(--spacing-10);
+                    }
+                    .pdp-image { aspect-ratio: 4 / 5 !important; }
+                    .pdp-buybox { position: sticky; top: var(--spacing-6); }
+                    .pdp-related { padding: var(--spacing-10) var(--spacing-6); }
+                    .pdp-related-grid {
+                        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                        gap: var(--spacing-5);
+                    }
+                }
+            `}</style>
             {/* BREADCRUMB */}
             <Section variant="transparent" padding={0}>
                 <HStack
                     gap={2}
-                    padding={6}
+                    className="pdp-breadcrumb"
                     style={{ maxWidth: 1400, marginInline: "auto" }}
                 >
                     <Link
@@ -116,23 +152,11 @@ export default function Page({
 
             {/* HERO — image left, buy box right */}
             <Section variant="transparent" padding={0}>
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns:
-                            "repeat(auto-fit, minmax(380px, 1fr))",
-                        gap: "var(--spacing-8)",
-                        maxWidth: 1400,
-                        marginInline: "auto",
-                        paddingInline: "var(--spacing-6)",
-                        paddingBottom: "var(--spacing-10)",
-                        alignItems: "start",
-                    }}
-                >
+                <div className="pdp-grid">
                     <div
+                        className="pdp-image"
                         style={{
                             position: "relative",
-                            aspectRatio: "4 / 5",
                             backgroundColor: "var(--color-background-surface)",
                             borderRadius: "var(--radius-page)",
                             overflow: "hidden",
@@ -147,10 +171,7 @@ export default function Page({
                             style={{ objectFit: "cover" }}
                         />
                     </div>
-                    <VStack
-                        gap={5}
-                        style={{ position: "sticky", top: "var(--spacing-6)" }}
-                    >
+                    <VStack gap={5} className="pdp-buybox">
                         <VStack gap={2}>
                             <HStack gap={2}>
                                 <Badge
@@ -241,9 +262,10 @@ export default function Page({
 
             {/* RELATED */}
             {related.length > 0 && (
-                <Section variant="transparent" padding={10}>
+                <Section variant="transparent" padding={0}>
                     <VStack
-                        gap={6}
+                        gap={5}
+                        className="pdp-related"
                         style={{ maxWidth: 1400, marginInline: "auto" }}
                     >
                         <Text
@@ -259,14 +281,7 @@ export default function Page({
                         <Heading level={2} type="display-3">
                             You might also like.
                         </Heading>
-                        <div
-                            style={{
-                                display: "grid",
-                                gridTemplateColumns:
-                                    "repeat(auto-fit, minmax(240px, 1fr))",
-                                gap: "var(--spacing-5)",
-                            }}
-                        >
+                        <div className="pdp-related-grid">
                             {related.map((r) => (
                                 <Link
                                     key={r.id}

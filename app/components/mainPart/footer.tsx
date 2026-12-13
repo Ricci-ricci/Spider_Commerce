@@ -4,7 +4,6 @@ import Link from "next/link";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading, Text } from "@astryxdesign/core/Text";
-import { Section } from "@astryxdesign/core/Section";
 import { Instagram, Twitter, Facebook } from "lucide-react";
 
 const COLUMNS = [
@@ -41,26 +40,39 @@ export default function FooterPart1() {
     return (
         <footer
             style={{
-                marginBlockStart: "var(--spacing-10)",
-                borderBlockStart:
-                    "1px solid var(--color-border)",
+                marginBlockStart: "var(--spacing-8)",
+                borderBlockStart: "1px solid var(--color-border)",
                 backgroundColor: "var(--color-background-surface)",
             }}
         >
-            <Section variant="transparent" padding={10}>
+            <style>{`
+                .footer-wrap { padding: var(--spacing-6); }
+                .footer-brand { grid-column: 1 / -1; }
+                @media (min-width: 720px) {
+                    .footer-wrap { padding: var(--spacing-8) var(--spacing-8); }
+                    .footer-brand { grid-column: span 2; }
+                }
+                @media (min-width: 1024px) {
+                    .footer-wrap { padding: var(--spacing-10); }
+                    .footer-brand { grid-column: span 2; }
+                }
+                .footer-bottom { flex-wrap: wrap; gap: var(--spacing-3); }
+            `}</style>
+            <div className="footer-wrap">
                 <VStack
                     gap={10}
                     style={{ maxWidth: 1400, marginInline: "auto" }}
                 >
                     <div
+                        className="footer-grid"
                         style={{
                             display: "grid",
                             gridTemplateColumns:
-                                "minmax(260px, 2fr) repeat(3, minmax(160px, 1fr))",
-                            gap: "var(--spacing-8)",
+                                "repeat(auto-fit, minmax(180px, 1fr))",
+                            gap: "var(--spacing-6)",
                         }}
                     >
-                        <VStack gap={4}>
+                        <VStack gap={4} className="footer-brand">
                             <Text
                                 type="supporting"
                                 color="secondary"
@@ -165,7 +177,7 @@ export default function FooterPart1() {
                         </HStack>
                     </HStack>
                 </VStack>
-            </Section>
+            </div>
         </footer>
     );
 }

@@ -62,22 +62,27 @@ export default function RegisterPage() {
 
     return (
         <main>
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
-                    minHeight: "92vh",
-                }}
-            >
+            <style>{`
+                .auth-grid { display: grid; grid-template-columns: 1fr; min-height: auto; }
+                .auth-img { position: relative; min-height: 240px; background-color: var(--color-background-surface); order: -1; }
+                .auth-img-pad { padding: var(--spacing-5) !important; }
+                .auth-form-pad { padding: var(--spacing-6) var(--spacing-4) !important; }
+                @media (min-width: 720px) {
+                    .auth-grid { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); min-height: 92vh; }
+                    .auth-img { min-height: 480px; order: 0; }
+                    .auth-img-pad { padding: var(--spacing-10) !important; }
+                    .auth-form-pad { padding: var(--spacing-10) !important; }
+                }
+            `}</style>
+            <div className="auth-grid">
                 <VStack
                     gap={6}
-                    padding={10}
                     justify="center"
+                    className="auth-form-pad"
                     style={{
                         maxWidth: 440,
                         marginInline: "auto",
                         width: "100%",
-                        order: 0,
                     }}
                 >
                     <VStack gap={2}>
@@ -173,13 +178,7 @@ export default function RegisterPage() {
                     </form>
                 </VStack>
 
-                <div
-                    style={{
-                        position: "relative",
-                        minHeight: 480,
-                        backgroundColor: "var(--color-background-surface)",
-                    }}
-                >
+                <div className="auth-img">
                     <Image
                         src="https://res.cloudinary.com/rz3s0vcd/image/upload/v1795454926/9-404-638-236-239-592.jpg"
                         alt=""
@@ -194,8 +193,8 @@ export default function RegisterPage() {
                     />
                     <VStack
                         gap={4}
-                        padding={10}
                         justify="end"
+                        className="auth-img-pad"
                         style={{
                             position: "absolute",
                             inset: 0,

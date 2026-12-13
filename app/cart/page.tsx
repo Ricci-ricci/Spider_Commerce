@@ -135,18 +135,30 @@ export default function CartPage() {
             </Section>
 
             <Section variant="transparent" padding={0}>
-                <div
-                    style={{
-                        maxWidth: 1200,
-                        marginInline: "auto",
-                        paddingInline: "var(--spacing-6)",
-                        paddingBottom: "var(--spacing-10)",
-                        display: "grid",
-                        gridTemplateColumns:
-                            "minmax(0, 2fr) minmax(280px, 1fr)",
-                        gap: "var(--spacing-8)",
-                    }}
-                >
+                <style>{`
+                    .cart-grid {
+                        max-width: 1200px;
+                        margin-inline: auto;
+                        padding-inline: var(--spacing-4);
+                        padding-bottom: var(--spacing-8);
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        gap: var(--spacing-6);
+                    }
+                    @media (min-width: 900px) {
+                        .cart-grid {
+                            grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+                            gap: var(--spacing-8);
+                            padding-inline: var(--spacing-6);
+                            padding-bottom: var(--spacing-10);
+                        }
+                        .cart-summary {
+                            position: sticky;
+                            top: var(--spacing-6);
+                        }
+                    }
+                `}</style>
+                <div className="cart-grid">
                     <VStack gap={4}>
                         {cart.map((item) => (
                             <HStack
@@ -236,15 +248,13 @@ export default function CartPage() {
                     <VStack
                         gap={5}
                         padding={6}
+                        className="cart-summary"
                         style={{
-                            position: "sticky",
-                            top: "var(--spacing-6)",
                             alignSelf: "start",
                             borderRadius: "var(--radius-container)",
                             backgroundColor:
                                 "var(--color-background-surface)",
-                            border:
-                                "1px solid var(--color-border)",
+                            border: "1px solid var(--color-border)",
                         }}
                     >
                         <Text

@@ -64,21 +64,21 @@ export default function LoginPage() {
 
     return (
         <main>
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
-                    minHeight: "92vh",
-                }}
-            >
+            <style>{`
+                .auth-grid { display: grid; grid-template-columns: 1fr; min-height: auto; }
+                .auth-img { position: relative; min-height: 240px; background-color: var(--color-background-surface); }
+                .auth-img-pad { padding: var(--spacing-5) !important; }
+                .auth-form-pad { padding: var(--spacing-6) var(--spacing-4) !important; }
+                @media (min-width: 720px) {
+                    .auth-grid { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); min-height: 92vh; }
+                    .auth-img { min-height: 480px; }
+                    .auth-img-pad { padding: var(--spacing-10) !important; }
+                    .auth-form-pad { padding: var(--spacing-10) !important; }
+                }
+            `}</style>
+            <div className="auth-grid">
                 {/* IMAGE SIDE */}
-                <div
-                    style={{
-                        position: "relative",
-                        minHeight: 480,
-                        backgroundColor: "var(--color-background-surface)",
-                    }}
-                >
+                <div className="auth-img">
                     <Image
                         src="https://res.cloudinary.com/rz3s0vcd/image/upload/v1795454925/19-893-658-54-692-913.jpg"
                         alt=""
@@ -93,8 +93,8 @@ export default function LoginPage() {
                     />
                     <VStack
                         gap={4}
-                        padding={10}
                         justify="end"
+                        className="auth-img-pad"
                         style={{
                             position: "absolute",
                             inset: 0,
@@ -125,8 +125,8 @@ export default function LoginPage() {
                 {/* FORM SIDE */}
                 <VStack
                     gap={6}
-                    padding={10}
                     justify="center"
+                    className="auth-form-pad"
                     style={{ maxWidth: 440, marginInline: "auto", width: "100%" }}
                 >
                     <VStack gap={2}>

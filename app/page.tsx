@@ -21,15 +21,46 @@ export default function Home() {
 
     return (
         <main>
+            <style>{`
+                .home-hero {
+                    position: relative;
+                    min-height: 70vh;
+                    overflow: hidden;
+                    background-color: var(--color-background-body);
+                }
+                .home-hero-pad {
+                    padding: var(--spacing-5);
+                    gap: var(--spacing-4);
+                    min-height: 70vh;
+                }
+                .home-hero h1 { font-size: clamp(2.25rem, 7vw, 4.5rem) !important; line-height: 1.05; }
+                .home-section { padding: var(--spacing-8) var(--spacing-4); }
+                .home-section-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+                .home-split-side { min-height: 320px !important; }
+                .home-split-text { padding: var(--spacing-6) !important; }
+                .home-journal { padding: var(--spacing-6) !important; }
+                .home-journal-form { flex-direction: column; align-items: stretch; }
+                .home-hero-ctas button, .home-hero-ctas a { width: 100%; }
+                @media (min-width: 720px) {
+                    .home-hero { min-height: 85vh; }
+                    .home-hero-pad { padding: var(--spacing-8); gap: var(--spacing-5); min-height: 85vh; }
+                    .home-section { padding: var(--spacing-10) var(--spacing-6); }
+                    .home-section-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+                    .home-split-side { min-height: 460px !important; }
+                    .home-split-text { padding: var(--spacing-8) !important; }
+                    .home-journal { padding: var(--spacing-8) !important; }
+                    .home-journal-form { flex-direction: row; align-items: center; }
+                    .home-hero-ctas button, .home-hero-ctas a { width: auto; }
+                }
+                @media (min-width: 1024px) {
+                    .home-hero { min-height: 92vh; }
+                    .home-hero-pad { padding: var(--spacing-10); gap: var(--spacing-6); min-height: 92vh; }
+                    .home-split-side { min-height: 520px !important; }
+                    .home-split-text { padding: var(--spacing-10) !important; }
+                }
+            `}</style>
             {/* HERO — full-bleed editorial */}
-            <section
-                style={{
-                    position: "relative",
-                    minHeight: "92vh",
-                    overflow: "hidden",
-                    backgroundColor: "var(--color-background-body)",
-                }}
-            >
+            <section className="home-hero">
                 <div
                     style={{
                         position: "absolute",
@@ -59,14 +90,13 @@ export default function Home() {
                     />
                 </div>
                 <VStack
-                    gap={6}
-                    padding={10}
+                    gap={5}
                     hAlign="start"
                     vAlign="end"
+                    className="home-hero-pad"
                     style={{
                         position: "relative",
                         zIndex: 1,
-                        minHeight: "92vh",
                         maxWidth: 1400,
                         marginInline: "auto",
                     }}
@@ -92,7 +122,12 @@ export default function Home() {
                         care about materials, proportion, and the way something
                         lasts. Shot in natural light. Made to be worn.
                     </Text>
-                    <HStack gap={3} paddingBlockStart={2}>
+                    <HStack
+                        gap={3}
+                        paddingBlockStart={2}
+                        className="home-hero-ctas"
+                        wrap="wrap"
+                    >
                         <Button
                             label="Shop the edit"
                             variant="primary"
@@ -142,9 +177,10 @@ export default function Home() {
             </Section>
 
             {/* FEATURED — 3-up editorial */}
-            <Section variant="transparent" padding={10}>
+            <Section variant="transparent" padding={0}>
                 <VStack
-                    gap={8}
+                    gap={6}
+                    className="home-section"
                     style={{ maxWidth: 1400, marginInline: "auto" }}
                 >
                     <HStack justify="between" vAlign="end" wrap="wrap" gap={4}>
@@ -174,11 +210,12 @@ export default function Home() {
                         />
                     </HStack>
                     <div
+                        className="home-section-grid"
                         style={{
                             display: "grid",
                             gridTemplateColumns:
-                                "repeat(auto-fit, minmax(300px, 1fr))",
-                            gap: "var(--spacing-5)",
+                                "repeat(auto-fit, minmax(280px, 1fr))",
+                            gap: "var(--spacing-4)",
                         }}
                     >
                         {(loading ? Array.from({ length: 3 }) : featured).map(
@@ -262,16 +299,16 @@ export default function Home() {
                 <div
                     style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
                         alignItems: "stretch",
-                        borderBlock:
-                            "1px solid var(--color-border)",
+                        borderBlock: "1px solid var(--color-border)",
                     }}
                 >
                     <div
+                        className="home-split-side"
                         style={{
                             position: "relative",
-                            minHeight: 520,
+                            minHeight: 320,
                             backgroundColor: "var(--color-background-surface)",
                         }}
                     >
@@ -286,9 +323,9 @@ export default function Home() {
                         )}
                     </div>
                     <VStack
-                        gap={6}
-                        padding={10}
+                        gap={5}
                         justify="center"
+                        className="home-split-text"
                         style={{
                             backgroundColor: "var(--color-background-body)",
                         }}
@@ -332,9 +369,10 @@ export default function Home() {
             </Section>
 
             {/* TRENDING grid */}
-            <Section variant="transparent" padding={10}>
+            <Section variant="transparent" padding={0}>
                 <VStack
-                    gap={8}
+                    gap={6}
+                    className="home-section"
                     style={{ maxWidth: 1400, marginInline: "auto" }}
                 >
                     <VStack gap={1}>
@@ -353,11 +391,12 @@ export default function Home() {
                         </Heading>
                     </VStack>
                     <div
+                        className="home-section-grid"
                         style={{
                             display: "grid",
                             gridTemplateColumns:
-                                "repeat(auto-fit, minmax(240px, 1fr))",
-                            gap: "var(--spacing-5)",
+                                "repeat(auto-fit, minmax(220px, 1fr))",
+                            gap: "var(--spacing-4)",
                         }}
                     >
                         {(loading ? Array.from({ length: 8 }) : trending).map(
@@ -435,14 +474,17 @@ export default function Home() {
             </Section>
 
             {/* JOURNAL — newsletter */}
-            <Section variant="transparent" padding={10}>
+            <Section variant="transparent" padding={0}>
                 <VStack
-                    gap={6}
+                    gap={5}
                     hAlign="center"
-                    padding={8}
+                    className="home-journal"
                     style={{
                         maxWidth: 820,
                         marginInline: "auto",
+                        marginBlock: "var(--spacing-8)",
+                        marginInlineStart: "var(--spacing-4)",
+                        marginInlineEnd: "var(--spacing-4)",
                         textAlign: "center",
                         borderRadius: "var(--radius-page)",
                         backgroundColor: "var(--color-background-surface)",
@@ -470,9 +512,14 @@ export default function Home() {
                         New drops, behind-the-scenes from the atelier, and the
                         occasional long read on materials.
                     </Text>
-                    <HStack
-                        gap={2}
-                        style={{ width: "100%", maxWidth: 440 }}
+                    <div
+                        className="home-journal-form"
+                        style={{
+                            display: "flex",
+                            gap: "var(--spacing-2)",
+                            width: "100%",
+                            maxWidth: 440,
+                        }}
                     >
                         <input
                             type="email"
@@ -492,7 +539,7 @@ export default function Home() {
                             }}
                         />
                         <Button label="Subscribe" variant="primary" />
-                    </HStack>
+                    </div>
                 </VStack>
             </Section>
 
